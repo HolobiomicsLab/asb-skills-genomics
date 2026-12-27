@@ -15,7 +15,7 @@ name: Paper issue intake
 # Otherwise the core deduplicates against the collection corpus and the open
 # wave and watch files only.
 #
-# 16a23fb09bccf1dd5ed214debd0a367216756be2 is a reviewed full tooling commit: bump it deliberately after
+# 47501c38bc3ce30898f89b38307cc080aa692720 is a reviewed full tooling commit: bump it deliberately after
 # reviewing the new tooling. genomics is the domain slug the Action serves.
 # scripts/render_domain_ci.py replaces both.
 
@@ -43,6 +43,7 @@ jobs:
       ISSUE_NUMBER: ${{ github.event.issue.number }}
       DOMAIN: genomics
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
       CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
       ASB_WATCH_EMAIL: ${{ vars.ASB_WATCH_EMAIL }}
       ASB_INTAKE_BOT_NAME: ${{ vars.ASB_INTAKE_BOT_NAME }}
@@ -59,7 +60,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: HolobiomicsLab/asb-skill-collections
-          ref: 16a23fb09bccf1dd5ed214debd0a367216756be2
+          ref: 47501c38bc3ce30898f89b38307cc080aa692720
           token: ${{ github.token }}
           path: tooling
 
